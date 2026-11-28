@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import portfolioHtml from './portfolio.html?raw';
 import './App.css';
 
-const styleMatch = portfolioHtml.match(/<style[^>]*>([\\s\\S]*?)<\\/style>/i);
-const bodyMatch = portfolioHtml.match(/<body[^>]*>([\\s\\S]*?)<\\/body>/i);
+const styleMatch = portfolioHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+const bodyMatch = portfolioHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
 const portfolioStyles = styleMatch?.[1] ?? '';
-const portfolioMarkup = (bodyMatch?.[1] ?? portfolioHtml).replace(/<script[^>]*>[\\s\\S]*?<\\/script>/gi, '');
+const portfolioMarkup = (bodyMatch?.[1] ?? portfolioHtml).replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '');
 
 export default function App() {
   const contentRef = useRef(null);
