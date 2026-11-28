@@ -46,7 +46,7 @@ function App() {
         {status === 'loading' && <div className="state-card"><span className="spinner" /><p>Loading portfolio…</p></div>}
         {status === 'not-configured' && <div className="state-card"><p className="eyebrow">SETUP REQUIRED</p><h1>Almost there.</h1><p>Add your Supabase environment variables to load the portfolio content.</p></div>}
         {status === 'error' && <div className="state-card"><p className="eyebrow">CONNECTION ISSUE</p><h1>Couldn't load the portfolio.</h1><p>Check the Supabase Storage file and connection, then try again.</p></div>}
-        {status === 'ready' && <div className="portfolio-frame"><iframe title="Portfolio content" srcDoc={html} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" loading="eager" /></div>}
+        {status === 'ready' && <div className="portfolio-frame"><iframe title="Portfolio content" srcDoc={html} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="eager" /></div>}
       </section>
     </main>
   );
