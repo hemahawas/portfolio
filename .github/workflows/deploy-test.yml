@@ -1,0 +1,46 @@
+name: Deploy portfolio to hemahawas-test.github.io
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages-test
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build app for root domain
+        run: npm run build -- --base="/"
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_PORTFOLIO_BUCKET: portfolio
+          VITE_PORTFOLIO_FILE: index.html
+
+      - name: Publish to hemahawas-test.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.HEMATest_DEPLOY_TOKEN }}
+          external_repository: hemahawas-test/hemahawas-test.github.io
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          force_orphan: true
